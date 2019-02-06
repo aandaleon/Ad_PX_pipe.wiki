@@ -78,7 +78,17 @@
   * (--SNP_sig; default = 5e-8) Significance threshold for SNPs
   * (--gene_sig; default = 9.654e-6) Significance threshold for genes
   * (--input_prefix) Prefix for input, not including output/
-  * (--pheno_names) List of phenotype names in phenotype file
+  * (--pheno_names; default = “pheno_names.txt”) File containing names of phenotypes 
 
+### 09a_GEMMA_to_GCTA-COJO.py
+* Purpose: make GWAS output into GCTA-COJO format
+* Input: PLINK binary genotype .fam file, GWAS prefix, and output prefix
+* Output: GCTA-COJO input .ma (stands for meta-analysis)
+* Example: `python 09a_GEMMA_to_GCTA-COJO.py --fam AMR.fam --GWAS_prefix AMR --output_prefix AMR --pheno_names pheno_names.txt`
+* Options:
+  * (--fam) .fam file path
+  * (--GWAS_prefix) Prefix of GWAS results files (not including output/)
+  * (--output_prefix) Prefix of output file for GCTA-COJO input
+  * (--pheno_names; default = “pheno_names.txt”) File containing names of phenotypes 
 
 
