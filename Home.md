@@ -8,4 +8,4 @@ You can begin by cloning the repository (`git clone https://github.com/aandaleon
 # Sample cohort
 The test data we’re going to use is a subset of [1000 Genomes Project](http://www.internationalgenome.org/about/) AMR, a cohort of 320 individuals from the Americas. Individuals include Mexican Ancestry from Los Angeles, USA (MXL); Puerto Ricans from Puerto Rico (PUR); Colombians from Medellin, Colombia (CLM); and Peruvians from Lima, Peru (PEL). These correspond with [my study](https://www.biorxiv.org/content/10.1101/507905v1) of the Hispanic Community Health Study/Study of Latinos, as these individuals also have multi-continental ancestry. These data are subset to only include 100,000 SNPs for speed.
 
-![Principal component plot of AMR](https://imgur.com/a/J47RDWe)
+![Principal component plot of AMR](https://imgur.com/x6EUBj0)
