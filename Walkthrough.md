@@ -23,16 +23,17 @@ Genes are not independent of each other and may have correlated expressions, but
 A unique aspect of admixed populations is their multi-continental ancestry, which creates a mosaic of ancestries along the genome. For African-American cohorts, this is usually a two-way admixture between European and West African populations, and for Hispanic populations such as AMR, this is usually a three-way admixture between Native American, European, and West African populations. We infer this “mosaic” using local ancestry analyses in [RFMix](https://www.cell.com/ajhg/fulltext/S0002-9297(13)00289-9), starting with making [reference populations](https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1003925) in PLINK, which will be determined mainly by the population in question. For African-American populations, this will be CEU (Central Europeans in Utah) and YRI (Yoruba in Ibadan, Nigeria). For Hispanic populations, this will be IBS (Iberian in Spain), NAT (Native American), and YRI. We infer haplotypes using HAPI-UR from our genotypes. Using these haplotypes, we calculate local ancestry estimations in RFMix. 
 
 **Chromosome painting of multi-continental ancestry**
+
 ![](https://aliciarmartindotcom.files.wordpress.com/2012/02/hg01892.png?w=300)
 
 These different blocks of local ancestry may contribute differently to the phenotype, with previous studies finding Hispanic-specific or African-specific SNPs contributing the most to the phenotype. Using our local ancestry estimates, we can also test if the presence of local ancestry is also significantly associated with our phenotype. We convert these local ancestry estimations for each haplotype generated in [HAPI-UR](https://www.sciencedirect.com/science/article/pii/S0002929712003229?via%3Dihub) for use in GEMMA to perform admixture mapping.
 
 ## Software manuals
-[GEMMA](http://www.xzlab.org/software/GEMMAmanual.pdf)
-[KING](http://people.virginia.edu/~wc9c/KING/manual.html)
-[Michigan Imputation Server](https://imputationserver.sph.umich.edu/index.html#!pages/help)
-[PrediXcan](https://github.com/hakyimlab/PrediXcan/tree/master/Software)
-[GCTA-COJO](https://cnsgenomics.com/software/gcta/#COJO)
-[COLOC](https://cran.r-project.org/web/packages/coloc/coloc.pdf)
-[HAPI-UR](https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/hapi-ur/hapi-ur-manual-09_27_2012.pdf)
-[RFMix](https://sites.google.com/site/rfmixlocalancestryinference/)
+* [GEMMA](http://www.xzlab.org/software/GEMMAmanual.pdf)
+* [KING](http://people.virginia.edu/~wc9c/KING/manual.html)
+* [Michigan Imputation Server](https://imputationserver.sph.umich.edu/index.html#!pages/help)
+* [PrediXcan](https://github.com/hakyimlab/PrediXcan/tree/master/Software)
+* [GCTA-COJO](https://cnsgenomics.com/software/gcta/#COJO)
+* [COLOC](https://cran.r-project.org/web/packages/coloc/coloc.pdf)
+* [HAPI-UR](https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/hapi-ur/hapi-ur-manual-09_27_2012.pdf)
+* [RFMix](https://sites.google.com/site/rfmixlocalancestryinference/)
