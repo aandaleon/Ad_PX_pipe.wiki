@@ -1,4 +1,6 @@
-This page describes and provides examples of the various data formats that are used in Ad_PX_pipe. All examples come from a randomized phenotype/covariate run of AFR, the included sample data.
+#ADD COLOC OUTPUT
+#ADD ALL THE RFMIX NONSENSE TOO
+This page describes and provides examples of the various data formats that are used in Ad_PX_pipe. All examples come from a randomized phenotype/covariate run of AMR, the included sample data.
 
 ### PLINK binary genotype file: bim (AMR.bim)
 * **Rows**: SNPs
@@ -142,7 +144,7 @@ rs2019546       16155259        22
 rs372779614     16212480        22
 ```
 
-### GEMMA covariate file (GEMMA_covars.txt)
+### GEMMA covariates (GEMMA_covars.txt)
 * **Rows**: individuals
 * **Columns** (no header): intercept, covariate 1, covariate 2...
 * **Delimiter**: tab-delimited
@@ -153,5 +155,117 @@ rs372779614     16212480        22
 1       0       0.0608  0.0789  -0.0781 0.0013  -0.0091
 1       1       0.0134  0.0589  -0.086  -0.0058 -0.0038
 ```
+
+### Predicted expression (pred_exp/AFA_predicted_expression.txt)
+* **Rows**: individuals
+* **Columns** (w/ header): family ID, individual ID, gene 1, gene 2...
+* **Delimiter**: tab-delimited
+```
+FID     IID     ENSG00000000457.8       ENSG00000000460.12
+PR01    HG00551 0.0     0.0
+PR02    HG00553 -0.0606493223073        0.0 
+PR02    HG00554 0.0     0.0     0.0
+PR03    HG00637 0.0     0.0     0.0     0.0
+```
+
+### PrediXcan pseudo-genotype (pred_exp_GEMMA/AFA.txt)
+* **Rows**: genes
+* **Columns** (w/o header): gene, allele 1 (NA), allele 0 (NA), pred. exp. for individual 1, pred. exp. for individual 2...
+* **Delimiter**: tab-delimited
+```
+ENSG00000000457.8       NA      NA      0.0     -0.060649322307299997 
+ENSG00000000460.12      NA      NA      0.0     0.0
+ENSG00000000938.8       NA      NA      0.0     0.0
+ENSG00000001036.8       NA      NA      0.0     0.0 
+ENSG00000001084.6       NA      NA      0.0     0.0 
+ENSG00000001167.10      NA      NA      0.0     0.0 
+```
+
+### Significant SNPs (output/pheno1_sig_snps.txt)
+* **Rows**: SNPs
+* **Columns** (w/ header): chromosome number, rs id, base pair position, number of missing individuals, effect allele, other allele, effect allele frequency, effect size, standard error of effect size, l_remle, l_mle, P value from Wald test, p_lrt, p_score, phenotype
+* **Delimiter**: tab-delimited
+```
+chr     rs      ps      n_miss  allele1 allele0 af      beta    se      l_remle l_mle   p_wald  p_lrt   p_score pheno
+1       rs9662681       31586428        0       T       A       0.248   3.343240e-01    8.520067e-02    1.000000e-05    1.000000e+05    1.071922e-04    1.466390e-04    2.072778e-04    pheno1
+1       rs61467070      31634761        0       T       C       0.264   3.553927e-01    8.157451e-02    1.000000e-05    1.000000e-05    1.794136e-05    2.480182e-05    5.338092e-05    pheno1
+1       rs76755004      36135653        0       A       T       0.181   3.536643e-01    9.716517e-02    3.891218e-02    1.000000e+05    3.192270e-04    1.208075e-04    1.736187e-04    pheno1
+1       rs12043016      36570388        0       T       A       0.209   3.528393e-01    9.582518e-02    6.297699e-02    1.000000e+05    2.725113e-04    9.329864e-05    1.371642e-04    pheno1
+```
+
+### Significant genes (output/pheno1_sig_genes.txt)
+* **Rows**: SNPs
+* **Columns** (w/ header): NA, gene id, NA, number of missing individuals, NA, NA, NA, effect size, standard error of effect size, l_remle, l_mle, P value from Wald test, p_lrt, p_score, tissue, phenotype
+* **Delimiter**: tab-delimited
+```
+chr     rs      ps      n_miss  allele1 allele0 af      beta    se      l_remle l_mle   p_wald  p_lrt   p_score tissue  pheno
+-9      ENSG00000004455.12      -9      0       NA      NA      -0.002  1.641869e+01    8.205553e+00    1.000000e-05    1.000000e+05    4.626660e-02    5.035688e-02    5.194237e-02    AFA     pheno1
+-9      ENSG00000010626.10      -9      0       NA      NA      -0.002  -5.891312e+01   2.533491e+01    1.000000e-05    1.000000e+05    2.069299e-02    7.567352e-03    8.314366e-03    AFA     pheno1
+-9      ENSG00000044115.15      -9      0       NA      NA      -0.001  -5.058058e+01   2.464951e+01    1.000000e-05    1.000000e+05    4.100478e-02    3.311364e-02    3.452673e-02    AFA     pheno1
+-9      ENSG00000065135.7       -9      0       NA      NA      0.037   -7.541413e-01   3.189267e-01    1.000000e-05    1.000000e+05    1.866038e-02    1.190079e-02    1.283636e-02    AFA     pheno1
+```
+
+### GCTA-COJO: .ma (pheno1.ma)
+* **Rows**: SNPs
+* **Columns** (w/ header): rs id, effect allele, other allele, effect allele frequency, effect size, standard error of effect size, P value (Wald test), GWAS sample size
+* **Delimiter**: tab-delimited
+```
+rs      allele1 allele0 af      beta    se      p_wald  320
+rs141149254     G       A       0.109   1.732308e-01    1.173374e-01    1.408589e-01    320
+rs62637815      T       C       0.166   -1.997711e-01   9.250883e-02    3.157451e-02    320
+rs3131979       G       C       0.298   5.888778e-02    1.092347e-01    5.902065e-01    320
+rs61770163      A       C       0.122   4.215436e-02    1.192237e-01    7.238973e-01    320
+```
+
+###GCTA-COJO independent sig. SNPs (pheno1.jma.cojo)
+* **Rows**: SNPs
+* **Columns** (w/ header): chromosome number, rs id, base pair position, reference allele, frequency of effect allele, effect size, standard error of effect size, P value, number of individuals tested, frequency of SNP in genome, joint effect size, standard error of joint effect size, p value of joint effects, linkage disequilibiurm with following SNP
+* **Delimiter**: tab-delimited
+```
+Chr     SNP     bp      refA    freq    b       se      p       n       freq_geno       bJ      bJ_se   pJ      LD_r
+5       rs401681        1322087 C       0.434   -0.310029       0.0816957       0.000177403     320     0.565625        -0.377631       0.0782141       1.3779e-06      0.155953
+7       rs16879645      37400469        T       0.078   0.653294        0.139   3.90983e-06     320     0.921875        0.756006        0.136409        2.98663e-08     0
+```
+
+### COLOC: GWAS (COLOC_input/pheno1_GWAS_AFA.txt.gz)
+* **Rows**: SNPs
+* **Columns**: rs id, effect size, standard error of effect size, frequency of SNP, sample size
+* **Delimiter**: tab-delimited
+```
+panel_variant_id        effect_size     standard_error  frequency       sample_size
+rs4970405       -9.329687e-02   1.311535e-01    0.108   347
+rs6671424       2.674552e-01    1.378183e-01    0.089   347
+rs12030806      -3.439822e-02   7.548431e-02    0.486   347
+rs13303344      1.073525e-01    7.897133e-02    0.472   347
+```
+
+### COLOC: eQTL (COLOC_input/pheno1_eQTL_AFA.txt.gz)
+* **Rows**: gene-SNPs pairs
+* **Columns**: gene id, rs id, minor allele frequency, P value, effect size, standard error of effect size
+* **Delimiter**: tab-delimited
+```
+gene_id variant_id      maf     pval_nominal    slope   slope_se
+ENSG00000000419.8       rs6021068       0.2472  0.0162668619644855      -0.0325842655793559     0.0134598649947524
+ENSG00000000419.8       rs6126205       0.3793  0.0187215179233186      0.0273257162711924      0.0115397101129213
+ENSG00000000419.8       rs141159133     0.09574 0.0224896889208128      -0.0456127994925712     0.0198521221479709
+ENSG00000000419.8       rs4437025       0.4488  0.0250720728539102      -0.028225409368601      0.0125158675568724
+```
+
+# ADD COLOC OUTPUT HERE
+
+### Backward elimination results (pheno1_back_elim_results.csv)
+# **Rows**: genes
+# **Columns** (w/ header): chromosome number, starting base pair position, gene name, tissue, P value
+# **Delimiter**: comma
+```
+chr,BP,gene_name,tiss,P
+1,955503,AGRN,Pancreas,0.00156338737483589
+1,1215816,SCNN1D,Thyroid,0.00599952045179143
+1,1243947,PUSL1,AFA,0.00254330127670399
+1,1447531,ATAD3A,Adipose_Subcutaneous,0.00285219664250986
+```
+
+### HAPI-UR: genotypes (haplotypes/chr1.phgeno)
+
 
 
