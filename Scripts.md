@@ -1,37 +1,35 @@
-# NOTE TO SELF: include the default files that are used as input (ex. gemma uses covariates, phenotypes, bimbam, etc.), but keep the example runs the same
+If the user formatted their data correctly, almost everything can be run with default. If the scripts do not work, the user should format their data correctly according to formats delineated [here](https://github.com/aandaleon/Ad_PX_pipe/wiki/Data-Formats). All data folders/hierarchies should be formatted **exactly** like those in `/home/angela/Ad_PX_pipe/`. **Look in there and in the wiki before asking me what the input/output should look like.**
 
 ### 00_simulate_pheno_covar.R
 * **Purpose**: make randomized phenotypes and covariates
-* **Input**: PLINK binary genotype file
-* **Output**: Phenotype file, covariate file, and phenotype name file
+* **Simple input**: PLINK binary genotype file
+* **Output**: phenotype file, with IDs, phenotype file, without IDs, covariate file, with IDs, covariate file, without IDs, and phenotype names
 * **Example**: `Rscript 00_simulate_pheno_covar.R --bfile AMR`
 * **Options**:
    * (--bfile) PLINK binary genotype file
 
 ### 02_related_matrix_PCs.R
 * **Purpose**: make relatedness matrix and calculate principal components
-* **Input**: PLINK binary genotype file
-* **Output**: GEMMA relationship matrix and principal components file
+* **Simple input**: PLINK binary genotype file
+* **Output**: relatedness matrix, without IDs and principal components
 * **Example**: `Rscript 02_relate_matrix_PCs.R --bfile AMR`
-* Options:
+* **Options**:
   * (--bfile) PLINK binary genotype file
   * (--king; default = /home/angela/px_his_chol/KING_LAPACK/king-offline) KING executable
 
 ### 05a_PrediXcan_dosages_to_GEMMA.py
 * **Purpose**: convert PrediXcan dosages to GEMMA BIMBAM genotypes
-* **Input**: Path to PrediXcan dosages
-* **Output**: 2 folders with information for 22 chromosomes: BIMBAM/ (GEMMA genotype file) and anno/ (SNP annotations)
-* **Example**: `python 05a_PrediXcan_dosages_to_GEMMA.py --dosage_path dosages/ --dosage_suffix .txt.gz`
+* **Simple input**: PrediXcan dosages, in the folder `dosages/`
+* **Output**: GEMMA BIMBAM, in the folder `BIMBAM/`, and GEMMA SNP annotation, in the folder `anno/`
+* **Example**: `python 05a_PrediXcan_dosages_to_GEMMA.py --dosage_suffix .txt.gz`
 * **Options**:
-  * (--dosage_path) Path to folder containing dosages and samples.txt
-  * (--chr; default = 1:22) Path to chromosome to analyze. If no input, analyzes all 22 pairs of chromosomes
   * (--dosage_suffix; default = .maf0.01.r20.8.dosage.txt.gz) Suffix of dosages
 
 ### 05b_make_GEMMA_covars.R
 * **Purpose**: make covariance file from known covariate and KING PCs
-* **Input**: Covariate file
-* **Output**: GEMMA covariate file
-* **Example**: `Rscript 05b_make_GEMMA_covars.R --covar covar_woIID.txt --pcs_file kingpc.ped --pcs_num 5 --output GEMMA_covars.txt`
+* **Simple input**: Number of principal components to include
+* **Output**: GEMMA covariates
+* **Example**: `Rscript 05b_make_GEMMA_covars.R --pcs_num 5`
 * **Options**:
   * (--covar) Covariance file (w/o IDs)
   * (--pcs_file; default = kingpc.ped) Principal components file created by KING
@@ -40,20 +38,20 @@
 
 ### 05c_GEMMA_wrapper.py
 * **Purpose**: run GEMMA in either a loop of chromosomes (SNPs, --GWAS) or tissues (genes, --pred_exp)
-* **Input**: GEMMA genotype file prefix OR predicted expression pseudo-genotype prefix, GEMMA phenotype file, phenotype names file, GEMMA relatedness matrix, output prefix
-* **Output**: GEMMA LMM output
+* **Simple input**: GEMMA BIMBAM in `BIMBAM/` or PrediXcan pseudo-genotype in `pred_exp_GEMMA/`, GEMMA SNP annotation in `anno/`, relatedness matrix without IDs, phenotypes without IDs, GEMMA covariates, phenotype names, and flag for GWAS or predicted expression analysis 
+* **Output**: Linear mixed model output in `output/`
 * **Examples**: 
-  * `python 05c_GEMMA_wrapper.py --relatedness relatedness_woIID.txt --geno_prefix BIMBAM/chr --pheno pheno_woIID.txt --pheno_names pheno_names.txt --covariates GEMMA_covars.txt --anno anno/anno --output AMR --GWAS`
-  * `python 05c_GEMMA_wrapper.py --relatedness relatedness_woIID.txt --geno_prefix pred_exp_GEMMA/ --pheno pheno_woIID.txt --pheno_names pheno_names.txt --covariates GEMMA_covars.txt --anno anno/anno --output AMR --pred_exp`
-* **Options**: ADD MORE HERE
+  * `python 05c_GEMMA_wrapper.py --GWAS`
+  * `python 05c_GEMMA_wrapper.py --pred_exp`
+* **Options**: 
   * (--GWAS) For GWAS-GEMMA
   * (--pred_exp) For “hacked” GEMMA; run only one of these two flags at a time
 
 ### 06_make_pred_exp.py
 * **Purpose**: calculate predicted gene expressions in PrediXcan using GTEx and MESA models
-* **Input**: Dosages path
-* **Output**: 49 predicted expression files (44 GTEx, 5 MESA)
-* **Example**: `python 06_make_pred_exp.py --dosages_path dosages/ --output_prefix pred_exp/`
+* **Simple input**: PrediXcan dosages in `dosages/`
+* **Output**: Predicted expression files in `pred_exp/`
+* **Example**: `python 06_make_pred_exp.py`
 * **Options**:
   * (--PrediXcan_path; default = /usr/local/bin/PrediXcan.py) Path to PrediXcan executable
   * (--dosages_path; default = dosages/) Path to PrediXcan dosages
@@ -64,33 +62,42 @@
 
 ### 07a_convert_PrediXcan_to_GEMMA.py
 * **Purpose**: convert predicted expression to GEMMA-style pseudo-genotypes
-* **Input**: Predicted expression prefix
-* **Output**: 49 pseudo-genotypes (44 GTEx, 5 MESA)
-* **Example**: `python 07a_convert_PrediXcan_to_GEMMA.py --pred_exp_prefix pred_exp/ --output_prefix pred_exp_GEMMA/`
+* **Input**: Predicted expression in `pred_exp/`
+* **Output**: PrediXcan pseudo-genotype in `pred_exp_GEMMA/`
+* **Example**: `python 07a_convert_PrediXcan_to_GEMMA.py`
 * **Options**:
   * (--pred_exp_prefix; default = pred_exp/)  Prefix of PrediXcan predicted expression
   * (--output_prefix; default = pred_exp_GEMMA/) Prefix of pseudo-genotypes
 
 ### 08_sig_SNP_sig_gene.py
 * **Purpose**: find significant SNPs from PrediXcan in R
-* **Input**: Input prefix and pheno names
-* **Output**: File of significant SNPs (sig_snps.txt) and file of significant genes (sig_genes.txt)
+* **Input**: Phenotype names and GEMMA GWAS output in `output/`
+* **Output**: Significant SNPs and significant genes
 * **Example**: `python 08_sig_SNP_sig_gene.py --SNP_sig 5e-4 --gene_sig 0.05 --input_prefix AMR --pheno_names pheno_names.txt`
 * **Options**:
   * (--SNP_sig; default = 5e-8) Significance threshold for SNPs
   * (--gene_sig; default = 9.654e-6) Significance threshold for genes
-  * (--input_prefix) Prefix for input, not including output/
   * (--pheno_names; default = “pheno_names.txt”) File containing names of phenotypes 
 
 ### 09a_GEMMA_to_GCTA-COJO.py
-* Purpose: make GWAS output into GCTA-COJO format
-* Input: PLINK binary genotype .fam file, GWAS prefix, and output prefix
-* Output: GCTA-COJO input .ma (stands for meta-analysis)
-* Example: `python 09a_GEMMA_to_GCTA-COJO.py --fam AMR.fam --GWAS_prefix AMR --output_prefix AMR --pheno_names pheno_names.txt`
-* Options:
+* **Purpose**: make GWAS output into GCTA-COJO format
+* **Input**: PLINK binary genotype .fam file and phenotype names
+* **Output**: GCTA-COJO .ma for each phenotype
+* **Example**: `python 09a_GEMMA_to_GCTA-COJO.py --fam AMR.fam`
+* **Options**:
   * (--fam) .fam file path
   * (--GWAS_prefix) Prefix of GWAS results files (not including output/)
   * (--output_prefix) Prefix of output file for GCTA-COJO input
   * (--pheno_names; default = “pheno_names.txt”) File containing names of phenotypes 
+
+### 10a_make_COLOC_input.R
+* **Purpose**: put GWAS and eQTL data into COLOC input format
+* **Simple input**: phenotype names and sample size of GWAS cohort
+* **Output**: COLOC GWAS and eQTL in `COLOC_input/`
+* **Example**: `python 09a_GEMMA_to_GCTA-COJO.py --fam AMR.fam`
+* **Options**:
+
+
+
 
 
