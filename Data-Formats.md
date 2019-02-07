@@ -1,5 +1,5 @@
 #ADD COLOC OUTPUT
-#ADD ALL THE RFMIX NONSENSE TOO
+
 This page describes and provides examples of the various data formats that are used in Ad_PX_pipe. All examples come from a randomized phenotype/covariate run of AMR, the included sample data.
 
 ### PLINK binary genotype file: bim (AMR.bim)
@@ -217,7 +217,7 @@ rs3131979       G       C       0.298   5.888778e-02    1.092347e-01    5.902065
 rs61770163      A       C       0.122   4.215436e-02    1.192237e-01    7.238973e-01    320
 ```
 
-###GCTA-COJO independent sig. SNPs (pheno1.jma.cojo)
+### GCTA-COJO independent sig. SNPs (pheno1.jma.cojo)
 * **Rows**: SNPs
 * **Columns** (w/ header): chromosome number, rs id, base pair position, reference allele, frequency of effect allele, effect size, standard error of effect size, P value, number of individuals tested, frequency of SNP in genome, joint effect size, standard error of joint effect size, p value of joint effects, linkage disequilibiurm with following SNP
 * **Delimiter**: tab-delimited
@@ -335,4 +335,16 @@ chr,BP,gene_name,tiss,P
 1 1 1 1 1 1 
 ```
 
-# SNPtable
+### Local ancestry SNPtable (loc_anc_input/chr22.csv)
+* **Rows**: individuals
+* **Columns** (w/ header): IID, local ancestry at SNP1, local ancestry at SNP 2...
+  * Within each comma-separated cell are 2 or 3 values representing local ancestry at that position, with corresponding populations depending on reference population
+  * This format exists because I am not fancy enough to write a 3D array
+* **Delimiter**: comma and space-delimited
+```
+IID,rs3001810,rs1807458,rs2334338,rs2019546
+HG00551,2.0     0.0     0.0,2.0 0.0     0.0,2.0 0.0     0.0,2.0 0.0     0.0,2.0 0.0     0.0
+HG00553,2.0     0.0     0.0,2.0 0.0     0.0,2.0 0.0     0.0,2.0 0.0     0.0,2.0 0.0     0.0
+HG00554,2.0     0.0     0.0,2.0 0.0     0.0,2.0 0.0     0.0,2.0 0.0     0.0,2.0 0.0     0.0
+HG00637,2.0     0.0     0.0,2.0 0.0     0.0,2.0 0.0     0.0,2.0 0.0     0.0,2.0 0.0     0.0
+```
