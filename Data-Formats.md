@@ -251,12 +251,14 @@ ENSG00000000419.8       rs141159133     0.09574 0.0224896889208128      -0.04561
 ENSG00000000419.8       rs4437025       0.4488  0.0250720728539102      -0.028225409368601      0.0125158675568724
 ```
 
+
 # ADD COLOC OUTPUT HERE
+beep boop
 
 ### Backward elimination results (pheno1_back_elim_results.csv)
-# **Rows**: genes
-# **Columns** (w/ header): chromosome number, starting base pair position, gene name, tissue, P value
-# **Delimiter**: comma
+* **Rows**: genes
+* **Columns** (w/ header): chromosome number, starting base pair position, gene name, tissue, P value
+* **Delimiter**: comma
 ```
 chr,BP,gene_name,tiss,P
 1,955503,AGRN,Pancreas,0.00156338737483589
@@ -265,7 +267,72 @@ chr,BP,gene_name,tiss,P
 1,1447531,ATAD3A,Adipose_Subcutaneous,0.00285219664250986
 ```
 
-### HAPI-UR: genotypes (haplotypes/chr1.phgeno)
+### HAPI-UR: genotypes (haplotypes/chr22.phgeno)
+* **Rows**: SNPs
+* **Columns**: haplotypes (in corresponding .phind file)
+* **Delimiter**: NA
+```
+00010
+11000
+00000
+00000
+00000
+```
 
+### HAPI-UR: haplotype IDs (haplotypes/chr22.phind)
+* **Rows**: haplotypes
+* **Columns** (w/o header): haplotype IDs, NA, NA
+* **Delimiter**: whitespace
+```
+   HG01500:HG01500_A   U   Unknown
+   HG01500:HG01500_B   U   Unknown
+   HG01501:HG01501_A   U   Unknown
+   HG01501:HG01501_B   U   Unknown
+   HG01503:HG01503_A   U   Unknown
+```
 
+### HAPI-UR: SNPs (haplotypes/chr22.phsnp)
+* **Rows**: SNPs
+* **Columns** (w/o header): rs id, chromosome number, centimorgan position, base pair position, effect allele, other allele
+* **Delimiter**: whitespace
+```
+           rs3001810  22        0.050642374903        16058766 A G
+           rs1807458  22        0.100414149463        16071624 A G
+           rs2334338  22        0.404539048672        16143946 A G
+           rs2019546  22        0.485250711441        16155259 A G
+         rs372779614  22        0.918031394482        16212480 C T
+```
 
+### RFMix SNP locations (haplotypes/chr22.snp_locations)
+* **Rows**: NA
+* **Columns**: position in centimorgans
+* **Delimiter**: NA
+```
+0.050642374903
+0.100414149463
+0.404539048672
+0.485250711441
+0.918031394482
+```
+
+### RFMix classes (RFMix.classes)
+* **Rows**: NA
+* **Columns** (w/o header): pop. of haplotype 1, pop of haplotype 2...
+* **Delimiter**: space-delimited
+```
+1 1 1 1 1 1
+```
+
+### RFMix Viterbi (RFMix/chr22.rfmix.2.Viterbi.txt)
+* **Rows**: SNPs
+* **Columns** (w/o header): pop for haplotype 1, pop for haplotype 2...
+* **Delimiter**: space-delimited
+```
+1 1 1 1 1 1 
+1 1 1 1 1 1 
+1 1 1 1 1 1 
+1 1 1 1 1 1 
+1 1 1 1 1 1 
+```
+
+# SNPtable
