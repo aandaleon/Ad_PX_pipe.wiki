@@ -1,3 +1,5 @@
+# NOTE TO SELF: include the default files that are used as input (ex. gemma uses covariates, phenotypes, bimbam, etc.), but keep the example runs the same
+
 ### 00_simulate_pheno_covar.R
 * **Purpose**: make randomized phenotypes and covariates
 * **Input**: PLINK binary genotype file
