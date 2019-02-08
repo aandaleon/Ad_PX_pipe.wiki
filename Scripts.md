@@ -133,4 +133,30 @@ If the user formatted their data correctly, almost everything can be run with de
   * (--refpop) Reference population, choose from AFA (African American) or HIS (Hispanic)
   * (--chr) Chromosome to analyze; must have corresponding SNP table
 
+### All commands together
+```
+Rscript 00_simulate_pheno_covar.R --bfile AMR
+Rscript 02_relate_matrix_PCs.R --bfile AMR
+mkdir dosages/; cd dosages/; wget https://raw.githubusercontent.com/hakyimlab/PrediXcan/master/Software/convert_plink_to_dosage.py; awk '{ print $1"\t"$2 }' ../AMR.fam > samples.txt; python convert_plink_to_dosage.py -b ../AMR -p /usr/local/bin/plink; cd ..; echo "Completed converting dosages."
+python 05a_PrediXcan_dosages_to_GEMMA.py --dosage_suffix .txt.gz
+Rscript 05b_make_GEMMA_covars.R --pcs_num 5
+python 05c_GEMMA_wrapper.py --GWAS
+python 06_make_pred_exp.py
+python 07a_convert_PrediXcan_to_GEMMA.py
+python 05c_GEMMA_wrapper.py --pred_exp
+python 08_sig_SNP_sig_gene.py --SNP_sig 5e-4 --gene_sig 0.05
+python 09a_GEMMA_to_GCTA-COJO.py --fam AMR.fam
+gcta64 --cojo-file pheno1.ma --cojo-slct --cojo-p 5e-4 --bfile AMR --cojo-actual-geno --out pheno1; gcta64 --cojo-file pheno2.ma --cojo-slct --cojo-p 5e-4 --bfile AMR --cojo-actual-geno --out pheno2
+Rscript 10a_make_COLOC_input.R --sample_size 347
+python 10b_COLOC_wrapper.py --GWAS_sample_size 347
+Rscript 11_back_elim.R --sig_gene output/pheno1_sig_genes.txt --pheno pheno_wIID.txt --pheno_name pheno1
+plink --bfile AMR --bmerge /home/angela/Ad_PX_pipe_data/RFMix/RefPop/HIS --make-bed --out AMR_w_ref --extract AMR.bim; plink --bfile AMR --exclude AMR_w_ref-merge.missnp --make-bed --out AMR_for_merge; plink --bfile /home/angela/Ad_PX_pipe_data/RFMix/RefPop/HIS --exclude AMR_w_ref-merge.missnp --make-bed --out HIS_for_merge --extract AMR.bim; plink --bfile AMR_for_merge --bmerge HIS_for_merge --make-bed --out AMR_w_ref --allow-no-sex
+cat HIS_for_merge.fam AMR_for_merge.fam > merged.fam; plink --bfile AMR_w_ref --indiv-sort file merged.fam --cm-map /home/angela/Ad_PX_pipe_data/cm_map/genetic_map_chr@_combined_b37.txt --make-bed --out AMR_w_ref_ordered
+mkdir -p merged_w_ref/; for i in {1..22}; do plink --bfile AMR_w_ref_ordered --chr ${i} --make-bed --out merged_w_ref/chr${i}; done
+mkdir -p haplotypes/; for i in {1..22}; do /home/angela/Ad_PX_pipe_data/HAPI-UR/hapi-ur -p merged_w_ref/chr${i} -w 64 -o haplotypes/chr${i}; done
+for i in {1..22}; do awk '{print $3}' haplotypes/chr${i}.phsnp > haplotypes/chr${i}.snp_locations; done; Rscript 14a_make_classes.R haplotypes/chr22.phind HIS
+mkdir -p RFMix/; cd /home/angela/Ad_PX_pipe_data/RFMix/; python RunRFMix.py -e 2 -w 0.2 --num-threads 10 --use-reference-panels-in-EM --forward-backward PopPhased /home/angela/Ad_PX_pipe/haplotypes/chr22.phgeno /home/angela/Ad_PX_pipe/RFMix.classes /home/angela/Ad_PX_pipe/haplotypes/chr22.snp_locations -o /home/angela/Ad_PX_pipe/RFMix/chr22.rfmix
+cd /home/angela/Ad_PX_pipe/; python 15a_RFMix_to_BIMBAM.py --Viterbi RFMix/chr22.rfmix.1.Viterbi.txt --phind haplotypes/chr22.phind --fam AMR.fam --phsnp haplotypes/chr22.phsnp --output_prefix chr22
+python 15b_loc_anc_wrapper.py --snptable loc_anc_input/chr22.csv --refpop HIS --chr 22
+```
 
