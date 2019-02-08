@@ -1,6 +1,4 @@
-#ADD COLOC OUTPUT
-
-This page describes and provides examples of the various data formats that are used in Ad_PX_pipe. All examples come from a randomized phenotype/covariate run of AMR, the included sample data.
+This page describes and provides examples of the various data formats that are used in Ad_PX_pipe. All examples come from a randomized phenotype/covariate run of AMR, the included sample data. Input and output usage for scripts that use these data are available [here](https://github.com/aandaleon/Ad_PX_pipe/wiki/Scripts).
 
 ### PLINK binary genotype file: bim (AMR.bim)
 * **Rows**: SNPs
@@ -252,8 +250,17 @@ ENSG00000000419.8       rs4437025       0.4488  0.0250720728539102      -0.02822
 ```
 
 
-# ADD COLOC OUTPUT HERE
-beep boop
+### COLOC output (COLOC_results/pheno1_AFA.txt.gz)
+* **Rows**: genes
+* **Columns** (w/ header): gene id, NA, NA, NA, probability of independent signals from an eQTL association and a GWAS association, shared eQTL and GWAS association of variants within the prediction model
+* **Delimiter**: tab-delimited
+```
+gene_id p0      p1      p2      p3      p4
+ENSG00000000419.8       0.985920645980881       0.007441235744030295    0.005729249027277732    4.237501087000906e-05   0.0008664942369410659
+ENSG00000000457.8       0.9752461608299765      0.0051162236418599225   0.018055994445527287    9.323488405852334e-05   0.001488386198577796
+ENSG00000000460.12      0.9897060712189825      0.005141828375401423    0.004654060050006925    2.3704942376256164e-05  0.00047433541323302955
+ENSG00000000938.8       0.9969352234440432      0.001256737043673342    0.001655739209992676    1.936862240141309e-06   0.00015036344005056376
+```
 
 ### Backward elimination results (pheno1_back_elim_results.csv)
 * **Rows**: genes
