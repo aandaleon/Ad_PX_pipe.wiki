@@ -36,7 +36,7 @@ PR02    HG00554 0.04112631384569        1.39172368680353
 PR03    HG00637 0.639388407571143       -1.45020126385166
 ```
 
-### Phenotype file, without IDs (pheno_wIID.txt)
+### Phenotype file, without IDs (pheno_woIID.txt)
 * **Rows**: individuals 
 * **Columns** (w/o header): phenotypes
 * **Delimiter**: tab-delimited
