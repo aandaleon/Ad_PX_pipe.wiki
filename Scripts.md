@@ -2,7 +2,7 @@ If the user formatted their data correctly, almost everything can be run with de
 
 ### 00_simulate_pheno_covar.R
 * **Purpose**: make randomized phenotypes and covariates
-* **Simple input**: PLINK binary genotype file
+* **Input**: PLINK binary genotype file
 * **Output**: phenotype file, with IDs, phenotype file, without IDs, covariate file, with IDs, covariate file, without IDs, and phenotype names
 * **Example**: `Rscript 00_simulate_pheno_covar.R --bfile AMR`
 * **Options**:
@@ -10,7 +10,7 @@ If the user formatted their data correctly, almost everything can be run with de
 
 ### 02_related_matrix_PCs.R
 * **Purpose**: make relatedness matrix and calculate principal components
-* **Simple input**: PLINK binary genotype file
+* **Input**: PLINK binary genotype file
 * **Output**: relatedness matrix, without IDs, and principal components
 * **Example**: `Rscript 02_relate_matrix_PCs.R --bfile AMR`
 * **Options**:
@@ -19,7 +19,7 @@ If the user formatted their data correctly, almost everything can be run with de
 
 ### 05a_PrediXcan_dosages_to_GEMMA.py
 * **Purpose**: convert PrediXcan dosages to GEMMA BIMBAM genotypes
-* **Simple input**: PrediXcan dosages, in the folder `dosages/`
+* **Input**: PrediXcan dosages, in the folder `dosages/`
 * **Output**: GEMMA BIMBAM, in the folder `BIMBAM/`, and GEMMA SNP annotation, in the folder `anno/`
 * **Example**: `python 05a_PrediXcan_dosages_to_GEMMA.py --dosage_suffix .txt.gz`
 * **Options**:
@@ -27,7 +27,7 @@ If the user formatted their data correctly, almost everything can be run with de
 
 ### 05b_make_GEMMA_covars.R
 * **Purpose**: make covariance file from known covariate and KING PCs
-* **Simple input**: Number of principal components to include, covariates, without IDs, and principal components
+* **Input**: Number of principal components to include, covariates, without IDs, and principal components
 * **Output**: GEMMA covariates
 * **Example**: `Rscript 05b_make_GEMMA_covars.R --pcs_num 5`
 * **Options**:
@@ -35,7 +35,7 @@ If the user formatted their data correctly, almost everything can be run with de
 
 ### 05c_GEMMA_wrapper.py
 * **Purpose**: run GEMMA in either a loop of chromosomes (SNPs, --GWAS) or tissues (genes, --pred_exp)
-* **Simple input**: GEMMA BIMBAM in `BIMBAM/` or PrediXcan pseudo-genotype in `pred_exp_GEMMA/`, GEMMA SNP annotation in `anno/`, relatedness matrix without IDs, phenotypes without IDs, GEMMA covariates, phenotype names, and flag for GWAS or predicted expression analysis 
+* **Input**: GEMMA BIMBAM in `BIMBAM/` or PrediXcan pseudo-genotype in `pred_exp_GEMMA/`, GEMMA SNP annotation in `anno/`, relatedness matrix without IDs, phenotypes without IDs, GEMMA covariates, phenotype names, and flag for GWAS or predicted expression analysis 
 * **Output**: Linear mixed model output in `output/`
 * **Examples**: 
   * `python 05c_GEMMA_wrapper.py --GWAS`
@@ -46,7 +46,7 @@ If the user formatted their data correctly, almost everything can be run with de
 
 ### 06_make_pred_exp.py
 * **Purpose**: calculate predicted gene expressions in PrediXcan using GTEx and MESA models
-* **Simple input**: PrediXcan dosages in `dosages/`
+* **Input**: PrediXcan dosages in `dosages/`
 * **Output**: Predicted expression files in `pred_exp/`
 * **Example**: `python 06_make_pred_exp.py`
 * **Options**:
@@ -81,7 +81,7 @@ If the user formatted their data correctly, almost everything can be run with de
 
 ### 10a_make_COLOC_input.R
 * **Purpose**: put GWAS and eQTL data into COLOC input format
-* **Simple input**: phenotype names and sample size of GWAS cohort
+* **Input**: phenotype names and sample size of GWAS cohort
 * **Output**: COLOC GWAS and eQTL in `COLOC_input/`
 * **Example**: `Rscript 10a_make_COLOC_input.R --sample_size 320`
 * **Options**:
@@ -89,7 +89,7 @@ If the user formatted their data correctly, almost everything can be run with de
 
 ### 10b_COLOC_wrapper.py
 * **Purpose**: run COLOC for all phenotypes and all models
-* **Simple input**: phenotype names, sample size of GWAS cohort, and COLOC GWAS and eQTL in `COLOC_input/`
+* **Input**: phenotype names, sample size of GWAS cohort, and COLOC GWAS and eQTL in `COLOC_input/`
 * **Output**: COLOC output in `COLOC_results/`
 * **Example**: `python 10b_COLOC_wrapper.py --sample_size 320`
 * **Options**:
@@ -97,7 +97,7 @@ If the user formatted their data correctly, almost everything can be run with de
 
 ### 11_back_elim.R
 * **Purpose**: perform backward elimination modeling of all significant genes to find independent signals
-* **Simple input**: significant genes, phenotype file with IDs, and name of phenotype to analyze
+* **Input**: significant genes, phenotype file with IDs, and name of phenotype to analyze
 * **Output**: Backward elimination results
 * **Example**: `Rscript 11_back_elim.R --sig_gene output/pheno1_sig_genes.txt --pheno_name pheno1`
 * **Options**:
@@ -106,15 +106,15 @@ If the user formatted their data correctly, almost everything can be run with de
 
 ### 14a_make_classes.R
 * **Purpose**: make .classes input for RFMix
-* **Simple input**: HAPI-UR haplotype IDs and reference population name
+* **Input**: HAPI-UR haplotype IDs and reference population name
   * Note: input must be in order for HAPI-UR, then refpop
 * **Output**: RFMix classes
 * **Example**: `Rscript 14a_make_classes.R haplotypes/chr22.phind HIS`
 
 ### 15a_RFMix_to_BIMBAM.py
 * **Purpose**: convert RFMix output into an intermediate for GEMMA input downstream
-* **Simple input**: PLINK genotype fam file, HAPI-UR haplotype IDs, HAPI-UR SNPs, RFMix Viterbi, and chromosome number
-* **Output**: Local ancestry SNPtable
+* **Input**: PLINK genotype fam file, HAPI-UR haplotype IDs, HAPI-UR SNPs, RFMix Viterbi, and chromosome number
+* **Output**: Local ancestry SNP table
 * **Example**: `python 15a_RFMix_to_BIMBAM.py --Viterbi RFMix/chr22.rfmix.2.Viterbi.txt --phind haplotypes/chr22.phind --fam AMR.fam --phsnp haplotypes/chr22.phsnp --chr 22`
 * **Options**:
   * (--Viterbi) Viterbi table output by RFMix
@@ -124,7 +124,7 @@ If the user formatted their data correctly, almost everything can be run with de
 
 ### 15b_loc_anc_wrapper.py
 * **Purpose**: run phenotype associations with each local ancestry in GEMMA
-* **Simple input**: GEMMA BIMBAM in `BIMBAM/`, GEMMA SNP annotation in `anno/`, relatedness matrix without IDs, phenotypes without IDs, GEMMA covariates, phenotype names, local ancestry SNP table, reference population, and chromosome number
+* **Input**: GEMMA BIMBAM in `BIMBAM/`, GEMMA SNP annotation in `anno/`, relatedness matrix without IDs, phenotypes without IDs, GEMMA covariates, phenotype names, local ancestry SNP table, reference population, and chromosome number
 * **Output**: Linear mixed model output for each ancestry (2 in AFA, 3 in HIS) in `output/`
 * **Examples**: 
   * `python 15b_loc_anc_wrapper.py --snptable loc_anc_input/chr22.csv --refpop HIS --chr 22`
