@@ -50,7 +50,7 @@ PR03    HG00637 0.639388407571143       -1.45020126385166
 
 ### Covariate file, with IDs (covar_wIID.txt)
 * **Rows**: individuals 
-* **Columns** (header): family ID, individual ID, covariates
+* **Columns** (w/ header): family ID, individual ID, covariates
 * **Delimiter**: tab-delimited
 ```
 FID     IID     covar
