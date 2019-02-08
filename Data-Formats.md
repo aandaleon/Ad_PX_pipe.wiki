@@ -311,8 +311,8 @@ chr,BP,gene_name,tiss,P
 ```
 
 ### RFMix SNP locations (haplotypes/chr22.snp_locations)
-* **Rows**: NA
-* **Columns**: position in centimorgans
+* **Rows**: SNPs, position in centimorgans
+* **Columns**: NA
 * **Delimiter**: NA
 ```
 0.050642374903
