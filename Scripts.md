@@ -1,4 +1,4 @@
-If the user formatted their data correctly, almost everything can be run with default. If the scripts do not work, the user should format their data correctly according to formats delineated [here](https://github.com/aandaleon/Ad_PX_pipe/wiki/Data-Formats). All data folders/hierarchies should be formatted **exactly** like those in `/home/angela/Ad_PX_pipe/`. **Look in there and in the wiki before asking me what the input/output should look like.**
+If the user formatted their data correctly, almost everything can be run with default. If the scripts do not work, the user should format their data correctly according to formats delineated [here](https://github.com/aandaleon/Ad_PX_pipe/wiki/Data-Formats). All data folders/hierarchies, as well as file names, should be formatted **exactly** like those in `/home/angela/Ad_PX_pipe/`. **Look in there and in the wiki before asking me what the input/output should look like.**
 
 ### 00_simulate_pheno_covar.R
 * **Purpose**: make randomized phenotypes and covariates
