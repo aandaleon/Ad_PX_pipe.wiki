@@ -342,7 +342,7 @@ chr,BP,gene_name,tiss,P
 1 1 1 1 1 1 
 ```
 
-### Local ancestry SNPtable (loc_anc_input/chr22.csv)
+### Local ancestry SNP table (loc_anc_input/chr22.csv)
 * **Rows**: individuals
 * **Columns** (w/ header): IID, local ancestry at SNP1, local ancestry at SNP 2...
   * Within each comma-separated cell are 2 or 3 values representing local ancestry at that position, with corresponding populations depending on reference population
