@@ -2,7 +2,7 @@ This page describes and provides examples of the various data formats that are u
 
 ### PLINK binary genotype file: bim (AMR.bim)
 * **Rows**: SNPs
-* **Columns** (no header): chromosome number, rs id, distance in centimorgans, base pair positions, effect allele, reference allele
+* **Columns** (w/o header): chromosome number, rs id, distance in centimorgans, base pair positions, effect allele, reference allele
 * **Delimiter**: tab-delimited
 ```
 1       rs141149254     0       54490   A       G
@@ -14,7 +14,7 @@ This page describes and provides examples of the various data formats that are u
 
 ### PLINK binary genotype file: .fam (AMR.fam)
 * **Rows**: individuals
-* **Columns** (no header): family ID, individual ID, paternal ID, maternal ID, sex code, phenotype value
+* **Columns** (w/o header): family ID, individual ID, paternal ID, maternal ID, sex code, phenotype value
 * **Delimiter**: tab-delimited
 ```
 PR01 HG00551 0 0 0 1
@@ -38,7 +38,7 @@ PR03    HG00637 0.639388407571143       -1.45020126385166
 
 ### Phenotype file, without IDs (pheno_wIID.txt)
 * **Rows**: individuals 
-* **Columns** (no header): phenotypes
+* **Columns** (w/o header): phenotypes
 * **Delimiter**: tab-delimited
 ```
 -0.445778264836677      -0.451719863883098
@@ -62,7 +62,7 @@ PR03    HG00637 0
 
 ### Covariate file, without IDs (covar_woIID.txt)
 * **Rows**: individuals 
-* **Columns** (no header): covariates
+* **Columns** (w/o header): covariates
   * Note, the column of 1's was added for downstream ease with GEMMA
 * **Delimiter**: tab-delimited
 ```
@@ -75,7 +75,7 @@ PR03    HG00637 0
 
 ### Phenotype names (pheno_names.txt)
 * **Rows**: names of phenotypes, which are the column names for pheno_wIID.txt without FID and IID
-* **Columns** (no header): NA
+* **Columns** (w/o header): NA
 * **Delimiter**: NA
 ```
 pheno1
@@ -84,7 +84,7 @@ pheno2
 
 ### Relatedness matrix, without IDs (relatedness_woIID.txt)
 * **Rows**: individuals
-* **Columns** (no header): individuals
+* **Columns** (w/o header): individuals
 * **Delimiter**: tab-delimited
 ```
 0.5     -0.0035 -0.0027 -0.0021 -0.0065 
@@ -96,7 +96,7 @@ pheno2
 
 ### Principal components (kingpc.ped)
 * **Rows**: individuals
-* **Columns** (no header): family ID, individual ID, paternal ID, maternal ID, sex code, phenotype value, PC1, PC2...
+* **Columns** (w/o header): family ID, individual ID, paternal ID, maternal ID, sex code, phenotype value, PC1, PC2...
 * **Delimiter**: tab-delimited
 ```
 CLM01 HG01119 0 0 0 1 0.0470 0.0682 
@@ -108,7 +108,7 @@ CLM03 HG01113 0 0 0 1 0.0134 0.0589
 
 ### PrediXcan dosage (dosages/chr22.txt.gz)
 * **Rows**: SNPs
-* **Columns** (no header): chromosome number, rs id, base pair position, effect allele, other allele, effect allele frequency, individual 1 dosage, individual 2 dosage...
+* **Columns** (w/o header): chromosome number, rs id, base pair position, effect allele, other allele, effect allele frequency, individual 1 dosage, individual 2 dosage...
 * **Delimiter**: tab-delimited
 ```
 22 rs3001810 16058766 G A 0.3203 1 0
@@ -120,7 +120,7 @@ CLM03 HG01113 0 0 0 1 0.0134 0.0589
 
 ### GEMMA BIMBAM (BIMBAM/chr22.txt.gz)
 * **Rows**: SNPs
-* **Columns** (no header): rs id, effect allele, reference allele, individual 1, individual 2...
+* **Columns** (w/o header): rs id, effect allele, reference allele, individual 1, individual 2...
 * **Delimiter**: tab-delimited
 ```
 rs3001810       G       A       1       0
@@ -132,7 +132,7 @@ rs372779614     T       C       0       0
 
 ### GEMMA SNP annotation (anno/anno22.txt)
 * **Rows**: SNPs
-* **Columns** (no header): rs id, base pair positions, chromosome number
+* **Columns** (w/o header): rs id, base pair positions, chromosome number
 * **Delimiter**: tab-delimited
 ```
 rs3001810       16058766        22
@@ -144,7 +144,7 @@ rs372779614     16212480        22
 
 ### GEMMA covariates (GEMMA_covars.txt)
 * **Rows**: individuals
-* **Columns** (no header): intercept, covariate 1, covariate 2...
+* **Columns** (w/o header): intercept, covariate 1, covariate 2...
 * **Delimiter**: tab-delimited
 ```
 1       1       0.047   0.0682  -0.0771 0.014   -0.0134
