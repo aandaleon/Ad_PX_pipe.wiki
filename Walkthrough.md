@@ -37,6 +37,9 @@ We do not have the cohort’s gene expression profile available (because that’
 ## Colocalization
 Additionally, with our GWAS results, we seek to find if our SNPs also have biological significance. One type of SNPs with biological significance is an expression quantitative trait loci, which associates variations in gene expression levels to genotypes. (`10a_make_COLOC_input.R` and `10b_COLOC_wrapper.py`) After we have our significant gene results, we will then perform colocalization testing between GWAS results and eQTL data using [COLOC](https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1004383) in a COLOC wrapper. COLOC estimates if GWAS and eQTL signals are linked and colocalized (P4 > 0.5), if they are independent from each other (P3 > 0.5), or neither. 
 
+#### An example of unknown sharing of signals, independent signals, and colocalized signals
+![](https://journals.plos.org/plosgenetics/article/figure/image?size=inline&id=info:doi/10.1371/journal.pgen.1004383.g001)
+
 ## Backward Elimination
 Genes are not independent of each other and may have correlated expressions, but we seek to find independent, possibly causal gene signals. We perform backward elimination modeling of all significant genes using stepwise regression to find statistically significant predictors for our phenotypes. 
 
@@ -48,6 +51,9 @@ A unique aspect of admixed populations is their multi-continental ancestry, whic
 
 ## Admixture Mapping
 These different blocks of local ancestry may contribute differently to the phenotype, with previous studies finding Hispanic-specific or African-specific SNPs contributing the most to the phenotype. Using our local ancestry estimates, we can also test if the presence of local ancestry is also significantly associated with our phenotype in [admixture mapping](https://currentprotocols.onlinelibrary.wiley.com/doi/abs/10.1002/0471142905.hg0123s76). We convert these local ancestry estimations for each haplotype generated in [HAPI-UR](https://www.sciencedirect.com/science/article/pii/S0002929712003229?via%3Dihub) and [RFMix] for use in GEMMA to perform admixture mapping.
+
+#### In admixture mapping, each ancestry is tested against a phenotype
+![](https://jasn.asnjournals.org/content/jnephrol/28/7/2211/F3.large.jpg?width=800&height=600&carousel=1)
 
 ## Software manuals
 * [GEMMA](http://www.xzlab.org/software/GEMMAmanual.pdf)
